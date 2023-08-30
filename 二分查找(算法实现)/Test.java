@@ -16,10 +16,10 @@
 public class Test {
     public static void main(String[] args) {
         int[] arr = new int[]{1, 2, 3, 4, 5, 6, 7, 8};
-        System.out.println(binarySearch(arr,3));
-        System.out.println(binarySearch(arr,8));
-        System.out.println(binarySearch(arr,-1));
-        System.out.println(binarySearch(arr,9));
+        System.out.println(binarySearch(arr, 3));
+        System.out.println(binarySearch(arr, 8));
+        System.out.println(binarySearch(arr, -1));
+        System.out.println(binarySearch(arr, 9));
     }
 
     /*
