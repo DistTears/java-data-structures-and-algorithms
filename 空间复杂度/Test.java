@@ -1,10 +1,15 @@
 /**
-* Created with IntelliJ IDEA.
-* Description:
-* User: 陈磊
-* Date: 2023-09-01
-* Time: 17:05
-*/
-
+ * Created with IntelliJ IDEA.
+ * Description:
+ * User: 陈磊
+ * Date: 2023-09-01
+ * Time: 17:05
+ */
+/*
+ * 空间复杂度的概念:
+ * ---与时间复杂度类似,一般也使用大O表示法来衡量,一个算法执行随数据规模增大,而增大的额外空间成本
+ * =======================================================================================
+ *
+ * */
 public class Test {
 }
