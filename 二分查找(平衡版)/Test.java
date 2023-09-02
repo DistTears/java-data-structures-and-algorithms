@@ -36,7 +36,7 @@ public class Test {
          * */
         while (right - left > 1) {
             //3.提取范围内中心索引的元素
-            int mid = (right - left) >>> 1;
+            int mid = (right + left) >>> 1;
             //4.判断中心元素和要查找元素的大小关系
             if (arr[mid] > target) {
                 //查找元素小于中心元素
