@@ -15,7 +15,7 @@ import java.util.stream.IntStream;
  * */
 public class Test implements Iterable<Integer> {
     private int size = 0;//数组中有效元素的个数
-    private final int capacity = 10;//数组的容量
+    private int capacity = 10;//数组的容量
     int[] array = new int[capacity];//初始的数组
 
     /*
@@ -25,6 +25,9 @@ public class Test implements Iterable<Integer> {
      * 返回值:如果插入成功返回true,插入失败返回false
      */
     public boolean add(int index, int element) {
+        if (size == element) {
+            checkAndGrow();
+        }
         if (index >= 0 && index <= size) {
             //1.首先把要插入位置后面的所有元素向后移动一位 - 更替数组
             System.arraycopy(array, index, array, index + 1, size - index);
@@ -96,5 +99,38 @@ public class Test implements Iterable<Integer> {
      * */
     public IntStream intStream() {
         return IntStream.of(Arrays.copyOfRange(array, 0, size));
+    }
+
+    /*
+     * 该方法的作用:删除数组中的指定索引的元素
+     * 参数:指定元素的索引
+     * 返回值:返回当前删除索引的元素
+     * */
+    public int remove(int index) {
+        //记录下来索引的元素
+        int removed = array[index];
+        //判断索引的范围
+        if (index < size - 1) {
+            //1.把该索引后面的元素,都往前面移动 - 数组的拷贝
+            System.arraycopy(array, index + 1, array, index, size - index - 1);
+        }
+        //2.删除覆盖住元素后,有效的元素个数-1
+        size--;
+        //3.返回被删除的索引元素
+        return removed;
+    }
+
+    /*
+     * 该方法的作用:当数组的有效元素超过最大容量的时候,会自动扩容
+     * */
+    public void checkAndGrow() {
+        //1.设置数组的容量
+        capacity += capacity >>> 1;
+        //2.重新设置数组的容量
+        int[] newArray = new int[capacity];
+        //3.把原有的元素拷贝进新数组
+        System.arraycopy(array, 0, newArray, 0, size);
+        //4.把新数组赋值给原数组
+        array = newArray;
     }
 }
