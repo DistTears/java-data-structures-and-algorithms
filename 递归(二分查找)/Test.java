@@ -10,6 +10,7 @@
  * ======================================================
  * */
 public class Test {
+
     public static void main(String[] args) {
         System.out.println(binchSearch(new int[]{1, 2, 3, 4, 5}, 3, 0, 4));
         System.out.println(binchSearch(new int[]{1, 2, 3, 4, 5}, 0, 0, 4));
