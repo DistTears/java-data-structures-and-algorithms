@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="7751be09-c4cd-4259-a9a6-d2dbb07d083c" name="Changes" comment="递归 - 斐波那契时间复杂度">
+      <change afterPath="$PROJECT_DIR$/../递归(多路递归的优化)/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../递归(多路递归的优化)/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../递归(多路递归的优化)/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../递归(多路递归的优化)/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../递归(多路递归的优化)/.idea/递归(多路递归的优化).iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../递归(多路递归的优化)/Test.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/递归(斐波那契时间复杂度).iml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectId" id="2VTRtjeDjkxBvdoFSPrgQeHm5h3" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;E:/编程java数据结构与算法/Programming-Java-data-structures-and-algorithms/递归(斐波那契时间复杂度)&quot;
+  }
+}</component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="7751be09-c4cd-4259-a9a6-d2dbb07d083c" name="Changes" comment="" />
+      <created>1694858300155</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1694858300155</updated>
+    </task>
+    <task id="LOCAL-00001" summary="递归 - 斐波那契时间复杂度">
+      <created>1694858326491</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1694858326491</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="递归 - 斐波那契时间复杂度" />
+    <option name="LAST_COMMIT_MESSAGE" value="递归 - 斐波那契时间复杂度" />
+  </component>
+</project>
