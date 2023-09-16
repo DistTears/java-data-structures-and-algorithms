@@ -24,6 +24,7 @@
  * ---在这题中 a:0 aa:1 aab:0 aaba:1 aabaa:2 aabaaf:0,这样就形成了前缀表
  * ---而最长相等的前缀和后缀的长度就是模拟串的指针要跳到的位置索引
  * =============================================================================================
+ * KMP算法的自学网站 - https://leetcode.cn/problems/find-the-index-of-the-first-occurrence-in-a-string/solutions/575568/shua-chuan-lc-shuang-bai-po-su-jie-fa-km-tb86/;
  * */
 public class Test {
 }
