@@ -1,50 +1,42 @@
-/**
- * Created with IntelliJ IDEA.
- * Description:
- * User: 陈磊
- * Date: 2023-09-16
- * Time: 23:51
- */
-/*
-递归法
-假设我们有0，1，2，3四个数需要全排列，递归法是一种比较类似于深度搜索的方法，直到递归最深处，才得出结果。
+import java.util.ArrayList;
+import java.util.List;
 
-其大概思路是，设置一个游标start，游标所到之处，其左侧已经考虑过，利用递归思想求剩下的全排列。
-
-仔细分析，依次考虑每一位数。由于对于每一位数，它可能的数包括除了之前考虑过的所有数，因此将start右侧（包括start）的所有数都和start这一位交换一次，每交换后，马上进入递归函数（start+1），接着再执行一次原交换，
-用于复原。这样就做成了把每一个数都在这个位上排列一次，递归函数的调用表示对剩下的数进行全排列。
-* */
 public class Test {
-
-    static int[] a = {0, 1, 2, 3};
-    static int result = 0;
-
     public static void main(String[] args) {
-        dfs(0);
-        System.out.println("The total of all permutation of a[] is: " + result);
-    }
+        String[] array = {"1", "2", "3", "4", "5", "6"};
+        List<String> result = new ArrayList<>();
+        permute(array, result, 0);
 
-    public static void dfs(int start) {
-        if (start >= a.length) {
-            System.out.print(a[0]);
-            for (int i = 1; i < a.length; i++) {
-                System.out.print(", " + a[i]);
+        // 输出长度为2的组合
+        for (String combination : result) {
+            if (combination.length() == 2) {
+                System.out.println(combination);
             }
-            System.out.println();
-            result++;
-            return;
-        }
-        for (int i = start; i < a.length; i++) {
-            swap(start, i);
-            dfs(start + 1);
-            swap(start, i);
         }
     }
 
-    public static void swap(int i, int j) {
-        int temp = a[i];
-        a[i] = a[j];
-        a[j] = temp;
+    public static void permute(String[] array, List<String> result, int index) {
+        if (index == array.length) {
+            StringBuilder sb = new StringBuilder();
+            for (String s : array) {
+                sb.append(s);
+            }
+            result.add(sb.toString());
+        } else {
+            for (int i = index; i < array.length; i++) {
+                // 交换当前元素和第index元素
+                swap(array, index, i);
+                // 递归调用，固定第index+1位
+                permute(array, result, index + 1);
+                // 恢复原数组，以便下一次循环
+                swap(array, index, i);
+            }
+        }
+    }
+
+    public static void swap(String[] array, int i, int j) {
+        String temp = array[i];
+        array[i] = array[j];
+        array[j] = temp;
     }
 }
-
