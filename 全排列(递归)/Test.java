@@ -2,12 +2,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Test {
-    /*
-    这个递归方法会不断地生成排列，每次固定一个元素，然后对剩余的元素进行递归排列。
-    当递归深度达到数组长度时，表示已经生成了一个完整的排列，将其添加到结果列表中。
-    递归返回后，会将之前交换的元素还原，以便进行下一次循环。这样不断地交换和递归，
-    最终会生成所有可能的排列。最后，代码会输出长度为2的排列组合。
-    * */
     public static void main(String[] args) {
         String[] array = {"1", "2", "3", "4", "5", "6"};
         List<String> result = new ArrayList<>();
@@ -20,7 +14,6 @@ public class Test {
             }
         }
     }
-
     public static void permute(String[] array, List<String> result, int index) {
         //这是permute方法的声明，它接受一个字符串数组array，一个用于存储排列结果的列表result，以及一个当前递归深度的索引index。
         if (index == array.length) {
