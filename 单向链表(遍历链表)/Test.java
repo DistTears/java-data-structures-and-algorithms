@@ -46,24 +46,6 @@ public class Test implements Iterable<Integer> {
          * */
         head = new Node(vaule, head);//因为当链表为空的时候,head指针初始为null,所以也可以直接用该式子表示
     }
-
-    //=======================================================================================================
-    /*
-     * 第一种遍历方式:使用while()或者for循环进行遍历(Consumer接口)
-     * */
-    public void loop1(Consumer<Integer> consumer) {
-        Node p = head;//一个指向第一个节点的指针
-        //当p指向的数据为null的时候,表示链表已经被遍历完
-       /* while (p != null) {
-            consumer.accept(p.vaule);//处理p指针指向节点的值
-            p = p.next;//让p指针指向下一个节点
-        }*/
-        //for循环
-        for (Node p1 = head; p != null; p = p.next) {
-            consumer.accept(p.vaule);////处理p指针指向节点的值
-        }
-    }
-
     /*
      * 第二种遍历方式:使用迭代器的方式遍历链表
      * */
@@ -85,5 +67,20 @@ public class Test implements Iterable<Integer> {
                 return vaule;
             }
         };
+    }
+    /*
+     * 作用：反转单向链表
+     * 参数1：原链表的头部
+     * 方法实现：创建一个新的链表，按顺序遍历原链表，将每个节点都添加到新链表的头部，就可以达到反转
+     * ---链表的目的
+     * */
+    public Link.Node reverse(Link.Node head) {
+        Link.Node n1 = null;//创建新链表的头部
+        Link.Node p = head;//创建指针指向原链表的头部
+        while (p != null) {//遍历到原链表的最后一个才是null
+            n1 = new Link.Node(p.value, n1);//让原链表的节点成为新链表的头部
+            p = p.next;//让指针在原链表上一个一个向下移动
+        }
+        return n1;//最后返回新链表的头节点
     }
 }
