@@ -37,6 +37,7 @@ public class Test {
         } else {
             //如果本节点的值和下一个节点的值不相等，那么return本节点，并保留后面去重后的节点
             head.next = fun(head.next);
+
             return head;
         }
 
