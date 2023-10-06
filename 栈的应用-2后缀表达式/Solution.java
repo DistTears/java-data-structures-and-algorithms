@@ -45,7 +45,7 @@ import java.util.LinkedList;
 = 17 + 5
 = 22
 * */
-public class Solution {
+public class Solution {//来自leetcode150
     /*
      * 思路构建:使用循环遍历数组中的每一个元素，如果遇到的元素，不是 + - * /那么就一定是数字，是数字的话就将其转换成数字
      * ---压入栈中，如果遇到的是运算符，那么就将栈中的两个元素进行弹栈，并根据遇到的运算符计算出结果，再把结果压栈
