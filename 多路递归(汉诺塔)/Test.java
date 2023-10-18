@@ -20,9 +20,9 @@ import java.util.Scanner;
  * ---最后b柱上的盘子再通过a盘送到c盘上
  * */
 public class Test {
-    static LinkedList<Integer> a = new LinkedList<>();//表示a柱子
-    static LinkedList<Integer> b = new LinkedList<>();//表示a柱子
-    static LinkedList<Integer> c = new LinkedList<>();//表示a柱子
+    static LinkedList<Integer> a = new LinkedList<>();//表示A柱子
+    static LinkedList<Integer> b = new LinkedList<>();//表示B柱子
+    static LinkedList<Integer> c = new LinkedList<>();//表示C柱子
     static int count = 0;
 
     /*
