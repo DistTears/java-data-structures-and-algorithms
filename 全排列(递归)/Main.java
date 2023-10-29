@@ -24,7 +24,7 @@ public class Main {
     }
 
     private static void fun(char[] strs, int from, int to, HashSet<String> set) {
-        //递归终止的条件 - 当form==to的时候，说明只指向一个元素不用交换，
+        //递归终止的条件 - 当from==to的时候，说明只指向一个元素不用交换，
         //此时，元素也已经进行排列好了，可以直接返回
         if (from == to) {
             set.add(new String(strs));
