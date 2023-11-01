@@ -14,6 +14,8 @@ import java.util.Iterator;
  * ---因为该双端队列的底层使用的是循环数组，为了让存入和取出元素的时候的索引，能够在该数组内进行，而不越界
  * ---所以，我们定义了一个inc和onc方法，用于当该索引不在数组的有效范围内的时候，变换该索引。
  * ========================================================================================
+ * 要注意(以前没注意的事项:) - 当使用到引用类型的数值的时候，当该引用变量不需要的时候，要及时将其进行释放
+ * ---以免于再次调用从而产生错误，就是将其置于null
  * */
 @SuppressWarnings("all")
 public class My_ArrayDqueue<E> implements Iterable<E> {
@@ -167,6 +169,7 @@ public class My_ArrayDqueue<E> implements Iterable<E> {
             System.out.println("双端队列为空!");
         }
         E e = array[head];
+        array[head] = null;//help GC - 垃圾回收
         head = onc(head);
         return e;
     }
@@ -185,8 +188,9 @@ public class My_ArrayDqueue<E> implements Iterable<E> {
             System.out.println("双端队列为空!");
         }
         tile = inc(tile);
-
-        return array[tile];
+        E e = array[tile];
+        array[tile] = null;//help GC
+        return e;
     }
 
     /*
@@ -216,6 +220,6 @@ public class My_ArrayDqueue<E> implements Iterable<E> {
             System.out.println("双端队列为空!");
         }
 
-        return array[tile - 1];
+        return array[inc(tile)];
     }
 }
