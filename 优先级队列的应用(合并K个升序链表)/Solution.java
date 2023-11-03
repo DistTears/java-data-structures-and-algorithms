@@ -1,4 +1,5 @@
 import java.util.LinkedList;
+import java.util.PriorityQueue;
 
 /**
  * Created with IntelliJ IDEA.
@@ -26,7 +27,7 @@ import java.util.LinkedList;
 * */
 public class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
-        My_PriorityQueue priorityQueue = new My_PriorityQueue(lists.length);//小顶堆实现的优先级队列
+        PriorityQueue<ListNode> priorityQueue = new PriorityQueue<>(lists.length, (o1, o2) -> o1.val - o2.val);//小顶堆实现的优先级队列
         for (ListNode i : lists) {
             if (i != null) {//只有不是null的链表才可以添加进队列
                 priorityQueue.offer(i);//将各个链表的头节点插入到队列中
@@ -43,8 +44,5 @@ public class Solution {
             }
         }
         return link.next;
-    }
-
-    public static void main(String[] args) {
     }
 }
