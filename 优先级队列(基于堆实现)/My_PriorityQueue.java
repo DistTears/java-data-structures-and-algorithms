@@ -147,14 +147,14 @@ public class My_PriorityQueue<E extends Priority> {
      * 参数：无
      * return：队头的那个元素
      * 方法实现：首先，先判断优先级队列是否为空，如果为空，那么删除失败，退出虚拟机
-     * ---其次，如果优先级队列不为空，直接返回size-1位置索引的元素即可
+     * ---其次，如果优先级队列不为空，直接返回0位置索引的元素即可
      * */
     public E peek() {
         if (isEmpty()) {
             System.out.println("队列为空!");
             System.exit(0);
         }
-        return (E) array[size - 1];
+        return (E) array[0];
 
 
     }
