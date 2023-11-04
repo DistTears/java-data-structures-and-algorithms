@@ -31,7 +31,7 @@ import java.util.concurrent.locks.ReentrantLock;
  * 对于Condition类里面方法的讲解： - 使用ReentrantLock类的对象通过newCondition()方法进行创建其对象
  * 1.await()方法 - 能够将此时正在运行的进程，令其处于阻塞状态并添加进Condition的变量中
  * 2.signal()方法 - 能够将处于Condition变量中的处于阻塞状态的进程重新唤醒
- * 3.awaitNanos(long timeOut) - 能够给定一个最高等待时间的上限
+ * 3.awaitNanos(long timeOut) - 能够给定一个最高等待时间的上限 - 单位是纳秒
  * ===================================================================================================
  * */
 public class BlockingQueue {
