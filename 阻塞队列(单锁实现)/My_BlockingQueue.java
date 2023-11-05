@@ -145,6 +145,7 @@ public class My_BlockingQueue<E> {
                 headWaits.await();
             }
             E e = array[head];
+            array[head] = null;
             if (++head == array.length) {
                 head = 0;
             }
