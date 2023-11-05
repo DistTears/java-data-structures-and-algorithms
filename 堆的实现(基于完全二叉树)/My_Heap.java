@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 /**
  * Created with IntelliJ IDEA.
  * Description:
@@ -75,7 +77,7 @@ public class My_Heap {
      * ---循环到根节点，也就是索引为0
      * */
     private void heapify() {
-        int last = size / 2 - 1;//二叉树中最后一个非叶子节点的索引
+        int last = (size / 2) - 1;//二叉树中最后一个非叶子节点的索引
         for (int i = last; i >= 0; i--) {
             down(i);//下潜
         }
@@ -200,5 +202,18 @@ public class My_Heap {
         array[index2] = temp;
     }
 
-
+    @Override
+    public String toString() {
+        StringBuffer sb = new StringBuffer();
+        for (int i = -1; i <= array.length; i++) {
+            if (i == -1) {
+                sb.append("[");
+            } else if (i == array.length) {
+                sb.append("]");
+            } else {
+                sb.append(array[i] + " ");
+            }
+        }
+        return sb.toString();
+    }
 }
