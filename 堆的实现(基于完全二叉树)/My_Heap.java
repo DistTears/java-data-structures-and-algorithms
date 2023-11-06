@@ -53,18 +53,18 @@ public class My_Heap {
 
     /*
      * ====================================================================================
-     * 方法作用：判断堆空间是否为满
+     * 方法作用：判断堆空间是否为空
      * */
     private boolean isEmpty() {
-        return size == array.length;
+        return size == 0;
     }
 
     /*
      * ====================================================================================
-     * 方法作用：判断堆空间是否为空
+     * 方法作用：判断堆空间是否为满
      * */
     private boolean isFull() {
-        return size == 0;
+        return size == array.length;
     }
 
     /*
@@ -95,7 +95,7 @@ public class My_Heap {
         }
         array[size] = temle;//给数组size位置赋值
         size++;//并更新size大小
-        up(size - 1);//并上浮新插入的元素，满足大顶堆
+        up(temle);//并上浮新插入的元素，满足大顶堆
         return true;
     }
 
@@ -179,9 +179,10 @@ public class My_Heap {
      * */
     private void up(int temle) {
         int child = size - 1;
-        int parent = (child - 1) / 2;//父结点的索引
+
         while (child > 0) {//循环终止的条件就是到根结点
-            if (array[parent] < array[child]) {
+            int parent = (child - 1) / 2;//父结点的索引
+            if (array[parent] < temle) {
                 array[child] = array[parent];//如果发现父节点比插入的子节点小，那么将父结点赋值为子节点的位置
             } else {
                 break;//或者就是找到了那个要插入元素应该在的位置
