@@ -46,7 +46,9 @@ public class My_Heap {
      * */
     public My_Heap(int[] array) {
         this.array = array;
+        this.size = array.length;
         heapify();
+
     }
 
     /*
@@ -159,10 +161,10 @@ public class My_Heap {
         int left = parent * 2 + 1;//左子节点
         int right = left + 1;//右子节点
         int max = parent;//最大的那个结点
-        if (left < size && array[left] > array[parent]) {
+        if (left < size && array[left] > array[max]) {
             max = left;//左子节点大，更新
         }
-        if (right < size && array[right] > array[parent]) {
+        if (right < size && array[right] > array[max]) {
             max = right;//右子节点大，更新
         }
         if (max != parent) {
