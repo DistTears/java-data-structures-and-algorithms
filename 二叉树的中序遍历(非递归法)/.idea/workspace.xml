@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b5e5d3f7-c304-4fcb-bc5b-71c16ac52d06" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/TreeIterable.java" afterDir="false" />
-    </list>
+    <list default="true" id="b5e5d3f7-c304-4fcb-bc5b-71c16ac52d06" name="Changes" comment="二叉树中序遍历" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -60,6 +58,18 @@
       <option name="presentableId" value="Default" />
       <updated>1699364502441</updated>
     </task>
+    <task id="LOCAL-00001" summary="二叉树中序遍历">
+      <created>1699364948184</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1699364948184</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="二叉树中序遍历" />
+    <option name="LAST_COMMIT_MESSAGE" value="二叉树中序遍历" />
   </component>
 </project>
