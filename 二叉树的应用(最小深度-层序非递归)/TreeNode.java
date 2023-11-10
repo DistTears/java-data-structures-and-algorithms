@@ -1,3 +1,6 @@
+import java.util.LinkedList;
+import java.util.Queue;
+
 /*
  * 二叉树的最大深度 - 原题来自leetcode104
  * ====================================================
@@ -29,29 +32,33 @@ public class TreeNode {
 /*
  *      1
  *    2   3
- *  4  5 6  7
+ *  4  5
  * */
 class Solution {
     public int minDepth(TreeNode root) {
-        return check(root);//递归方法
-    }
-
-    /*
-     * 递归
-     * */
-    private int check(TreeNode root) {
         if (root == null) {
-            return 0;//首先如果结点时null，那么此时就返回0
+            return 0;//如果不存在根节点，那么深度就是0
         }
-        int d1 = check(root.left);//递归找左子树的深度
-        int d2 = check(root.right);//递归找右子树的深度
-        if (d1 == 0) {
-            return d2 + 1;//如果左子树的深度为0，那么就返回另一棵树的深度+1
+        Queue<TreeNode> queue = new LinkedList<>();//队列
+        queue.offer(root);//先将根节点压入队列尾部
+        int depth = 0;//深度
+        while (!queue.isEmpty()) {//队列为空，是循环的结束条件
+            int size = queue.size();//队列中的元素，也是每一层的结点个数
+            depth++;
+            for (int i = 1; i <= size; i++) {
+                TreeNode poll = queue.poll();//出栈
+                if (poll.left == null && poll.right == null) {
+                    return depth;
+                }
+                if (poll.left != null) {//如果存在左子节点，那么就入队
+                    queue.offer(poll.left);
+                }
+                if (poll.right != null) {//如果存在右子节点，那么就入队
+                    queue.offer(poll.right);
+                }
+            }
         }
-        if (d2 == 0) {
-            return d1 + 1;//如果右子树的深度为0，那么就返回另一棵树的深度+1
-        }
-        return Math.max(d1, d2) + 1;//如果两个树都存在，那么就返回最小深度的那颗+1
+        return 0;
     }
 
     public static void main(String[] args) {
@@ -60,8 +67,8 @@ class Solution {
                         new TreeNode(4, null, null),
                         new TreeNode(5, null, null)),
                 new TreeNode(3,
-                        new TreeNode(6, null, null),
-                        new TreeNode(7, null, null)));
+                        null,
+                        null));
         Solution iterable = new Solution();
         System.out.println(iterable.minDepth(root));
 
