@@ -65,6 +65,7 @@ class Solution {
                 int[] inright = Arrays.copyOfRange(inorder, i + 1, inorder.length);//右子树的中序遍历
                 root.left = buildTree(prevLeft, inLeft);//递归处理左子树
                 root.right = buildTree(prevright, inright);//递归处理右子树
+                break;//减少遍历，优化时间
             }
         }
         return root;//并返回根节点
