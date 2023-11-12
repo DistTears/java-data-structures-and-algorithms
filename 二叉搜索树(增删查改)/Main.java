@@ -19,5 +19,17 @@ public class Main {
         System.out.println("二叉树的搜索：");
         System.out.println(st.get(5));
         System.out.println("======================================");
+        System.out.println("找到最小的那个键的值：");
+        System.out.println(st.min());
+        System.out.println("======================================");
+        System.out.println("找到最大的那个键的值：");
+        System.out.println(st.max());
+        System.out.println("======================================");
+        System.out.println("插入9这个节点");
+        st.put(9, 9);
+        System.out.println("二叉树的搜索：");
+        System.out.println(st.get(9));
+        System.out.println("======================================");
+
     }
 }
