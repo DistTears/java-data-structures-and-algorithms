@@ -15,8 +15,12 @@
  * 2.最小值 - min()方法 - 在树中找到那个键最小的那个结点的值
  * 3.最大值 - max()方法 - 在树中找到那个键最大的那个结点的值
  * 4.插入 - put(int key,Object value) - 向树中插入一个节点(如果存在则更新，如果不存在则插入)
+ * 5.查找前任 - predecessor(int key) - 找出指定键key的前任的值
+ * 6.查找后任 - successor(int key) - 查找指定键key的后任的值
  * ==========================================================
+ *
  * */
+
 public class SearchTree {
     TreeNode root = null;//表示二叉搜索树的根节点
 
@@ -227,6 +231,74 @@ public class SearchTree {
         } else {
             //该节点的键大于父节点的键，作为父节点的右子树
             parent.right = new TreeNode(key, value);
+        }
+    }
+
+    /*
+    ========================================================================
+     * 方法作用：找到指定键的前任节点的值
+     * 参数：指定的键
+     * return：返回指定键的前任节点的值
+     * 方法实现：
+     首先，先去二叉树中去寻找该节点，找到该节点后，保存该节点的位置，然后执行两大操作
+     1.若该节点存在左子树，该节点的前任就是左子树中最大的那个键的节点，return该最大节点的值即可
+     2.若该节点不存在左子树，那么该节点的前任就是从左而来的该节点的一个距离最近的祖先，
+     ---然后，返回该祖先的值即可
+     * */
+    public Object predecessor(int key) {
+        TreeNode curr = root;//根节点
+        TreeNode ancestor = null;//一个节点的距离最近的从左向右走的祖先节点
+        while (curr != null) {//循环寻找键为key的节点
+            if (key < curr.key) {//如果要寻找的key比根节点的key小
+                curr = curr.left;//那么就向根节点的左子树找
+            } else if (key > curr.key) {//如果要寻找的key比根节点的key大
+                ancestor = curr;//将向右的节点记录下来
+                curr = curr.right;//那么就向根节点的右子树找
+            } else {
+                break;//此时的curr就是键为key的节点
+            }
+        }
+        if (curr == null) {//如果curr的值为null，那么就说明没有找到该节点
+            return null;
+        }
+        if (curr.left != null) {//如果curr节点存在左子树，则前任就是左子树中最大键的那个节点
+            return doMax1(curr.left);
+        } else {//如果curr不存在左子树，则前任就是从左向右距离最近的该节点的祖先节点
+            return ancestor == null ? null : ancestor.value;
+        }
+    }
+
+    /*
+    ========================================================================
+     * 方法作用：找到指定键的后任节点的值
+     * 参数：指定的键
+     * return：返回指定键的后任节点的值
+     * 方法实现：
+     首先，先去二叉树中去寻找该节点，找到该节点后，保存该节点的位置，然后执行两大操作
+     1.若该节点存在右子树，该节点的前任就是右子树中最小的那个键的节点，return该最小节点的值即可
+     2.若该节点不存在左子树，那么该节点的后任就是从右而来的该节点的一个距离最近的祖先，
+     ---然后，返回该祖先的值即可
+     * */
+    public Object successor(int key) {
+        TreeNode curr = root;//根节点
+        TreeNode ancestor = null;//一个节点的距离最近的从左向右走的祖先节点
+        while (curr != null) {//循环寻找键为key的节点
+            if (key < curr.key) {//如果要寻找的key比根节点的key小
+                ancestor = curr;//将向右的节点记录下来
+                curr = curr.left;//那么就向根节点的左子树找
+            } else if (key > curr.key) {//如果要寻找的key比根节点的key大
+                curr = curr.right;//那么就向根节点的右子树找
+            } else {
+                break;//此时的curr就是键为key的节点
+            }
+        }
+        if (curr == null) {//如果curr的值为null，那么就说明没有找到该节点
+            return null;
+        }
+        if (curr.right != null) {//如果curr节点存在右子树，则前任就是右子树中最大键的那个节点
+            return doMin1(curr.right);
+        } else {//如果curr不存在右子树，则前任就是从右向左距离最近的该节点的祖先节点
+            return ancestor == null ? null : ancestor.value;
         }
     }
 

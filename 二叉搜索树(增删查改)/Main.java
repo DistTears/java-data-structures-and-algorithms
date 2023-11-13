@@ -30,6 +30,12 @@ public class Main {
         System.out.println("二叉树的搜索：");
         System.out.println(st.get(9));
         System.out.println("======================================");
+        System.out.println("找到9前任节点：");
+        System.out.println(st.predecessor(9));
+        System.out.println("======================================");
+        System.out.println("找到1后任节点：");
+        System.out.println(st.successor(1));
+        System.out.println("======================================");
 
     }
 }
