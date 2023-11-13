@@ -17,6 +17,7 @@
  * 4.插入 - put(int key,Object value) - 向树中插入一个节点(如果存在则更新，如果不存在则插入)
  * 5.查找前任 - predecessor(int key) - 找出指定键key的前任的值
  * 6.查找后任 - successor(int key) - 查找指定键key的后任的值
+ * 7.删除 - deleted(int key) - 删除指定键key的节点
  * ==========================================================
  *
  * */
@@ -299,6 +300,86 @@ public class SearchTree {
             return doMin1(curr.right);
         } else {//如果curr不存在右子树，则前任就是从右向左距离最近的该节点的祖先节点
             return ancestor == null ? null : ancestor.value;
+        }
+    }
+
+    /*
+    ======================================================================================
+     * 方法作用：删除指定key键的节点
+     * 参数：指定的key键
+     * return：返回被删除的那个节点的值
+     * 方法实现：二叉搜索树的删除，有四种特殊的情况：
+     * 1.当被删除的节点的左子节点存在，但是不存在右子节点的时候：
+     ---这个时候，只需要把左子节点托孤到被删除节点的父节点上就可以
+       2.当被删除的节点的左子节点不存在，存在右子节点的时候：
+     ---这个时候，只需要把右子节点托孤到被删除节点的父节点上就可以
+       3.当被删除节点的左子节点和右子节点都不存在的时候：
+     ---这个时候，只需要把null托孤给被删除节点的父节点上就可以(不过因为前两个节点的特性，解决前两个
+     ---的时候，就可以解决这个问题)
+       4.当被删除节点的左子节点和右子节点都存在的时候：
+     ---首先，先要去找到该被删除节点的后任节点的位置：
+     1.如果，后任节点和被删除节点处于一个相邻的位置，那么直接将后任节点顶上即可
+     2.如果，后任节点和被删除节点不处于一个相邻的位置，那么要首先处理后任节点的子节点
+     ---然后，再将该后任节点顶上被删除的节点
+     * */
+    public Object deleted(int key) {
+        TreeNode curr = root;//根节点
+        TreeNode parent = curr;//被删除节点的父节点
+        while (curr != null) {
+            if (key < curr.key) {
+                parent = curr;
+                curr = curr.left;
+            } else if (key > curr.key) {
+                parent = curr;
+                curr = curr.right;
+            } else {
+                break;
+            }
+        }
+        if (curr == null) {
+            return null;//如果curr节点为null，那么说明没找到
+        }
+        if (curr.left == null) {//情况1 情况3
+            shift(parent, curr, curr.right);
+        } else if (curr.right == null) {//情况2
+            shift(parent, curr, curr.left);
+        } else {
+            //情况4
+            //先去找到被删除的节点的后任节点
+            TreeNode s = curr.right;//被删除节点的后任节点
+            TreeNode sparent = curr;//后任节点的父节点
+            while (s != null) {
+                sparent = s;
+                s = s.left;//被删除节点的右子树的最小的那个节点就是被删除节点的后任节点
+            }
+            if (sparent != curr) {//如果被删除的节点和后任节点不相邻
+                shift(sparent, s, s.right);//先处理后任节点的右子节点
+                //(为什么只处理右子节而不去处理左子节点?
+                //---因为s是被删除节点curr的后任节点，也就是curr左子树中最小的那个节点
+                // ---既然是最小的那个节点，那么根据二叉搜索树的特性，那么该节点就不可能存在左子节点)
+                s.right = curr.right;//然后，更新后任节点右指向
+            }
+            //下面是相邻或者不相邻都要做的处理
+            shift(parent, curr, s);//如果相邻，那么就顶上被删除元素的后任即可
+            s.left = curr.right;//最后更新后任节点的左指向
+        }
+        return curr.value;
+    }
+
+    /*
+     * ================================================================
+     * 方法作用：托孤方法
+     * 参数1：父节点
+     * 参数2：被删除的节点
+     * 参数3：子节点
+     * */
+    private void shift(TreeNode parent, TreeNode deleted, TreeNode child) {
+        if (parent == null) {
+            root = child;//如果父节点不存在，那么直接将子节点顶上根节点
+        } else if (deleted == parent.left) {
+            parent.left = child;//如果被删除的节点是父节点的左子节点，那么将子节点顶入父节点的左子节点
+        } else {
+            parent.right = child;////如果被删除的节点是父节点的右子节点，那么将子节点顶入父节点的右子节点
         }
     }
 
