@@ -350,7 +350,7 @@ public class SearchTree {
             //先去找到被删除的节点的后任节点
             TreeNode s = curr.right;//被删除节点的后任节点
             TreeNode sparent = curr;//后任节点的父节点
-            while (s != null) {
+            while (s.left != null) {
                 sparent = s;
                 s = s.left;//被删除节点的右子树的最小的那个节点就是被删除节点的后任节点
             }
@@ -434,7 +434,7 @@ public class SearchTree {
         }
         //如果两个节点都存在
         TreeNode s = node.right;
-        while (s != null) {
+        while (s.left != null) {
             s = s.left;//找到该被删除节点的后任节点
         }
         s.right = doDelete(node.right, s.key, new ArrayList<>());//如果后任和被删除节点不相邻，那么就先将该后任节点
