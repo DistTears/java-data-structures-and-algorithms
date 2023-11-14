@@ -1,4 +1,6 @@
-
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 
 /**
  * Created with IntelliJ IDEA.
@@ -387,6 +389,7 @@ public class SearchTree {
      * 方法作用：递归实现二叉搜索树的删除
      * 参数1：二叉搜索树的起始节点
      * 参数2：要被删除的节点的键key
+     * 参数3：添加被删除的节点的值
      * return：返回值是被删除的节点的一个子节点
      * 方法实现：
      * 1.首先，如果起始节点是null，那么其更不可能存在子节点，那么直接返回null即可
@@ -405,21 +408,22 @@ public class SearchTree {
      * ---如果，该节点和后任节点不相邻，那么应该先对该后任节点进行删除，然后再进行返回
      *
      * */
-    public TreeNode doDelete(TreeNode node, int key) {
+    public TreeNode doDelete(TreeNode node, int key, ArrayList<Object> result) {
         if (node == null) {
             return null;//如果起始节点就是null，那么也不可能有子节点，返回null
         }
         if (key < node.key) {
             //如果要查找的节点的key小于起始节点的key，那么就递归向左子节点
-            node.left = doDelete(node.left, key);//并将删除节点的子节点重新连接起始节点的左子节点
+            node.left = doDelete(node.left, key, result);//并将删除节点的子节点重新连接起始节点的左子节点
             return node;
         }
         if (key > node.key) {
             //如果要查找的节点的key大于起始节点的key，那么就递归向右子节点
-            node.right = doDelete(node.right, key);//并将删除节点的子节点重新连接起始节点的右子节点
+            node.right = doDelete(node.right, key, result);//并将删除节点的子节点重新连接起始节点的右子节点
             return node;
         }
         //如果找到了那个要被删除的节点
+        result.add(node.value);//把被删除的节点添加进去
         if (node.left == null) {
             //如果该节点只存在右子节点，那么就将右子节点返回连接到该被删除节点的父节点的应该的位置
             return node.right;
@@ -433,10 +437,104 @@ public class SearchTree {
         while (s != null) {
             s = s.left;//找到该被删除节点的后任节点
         }
-        s.right = doDelete(node.right, s.key);//如果后任和被删除节点不相邻，那么就先将该后任节点
+        s.right = doDelete(node.right, s.key, new ArrayList<>());//如果后任和被删除节点不相邻，那么就先将该后任节点
         //从原位置删除，再更新后任节点的右指向
         //如果相邻的话，那么该后任节点一定是被删除节点的右子树，只需更改左子节点的指向即可
         s.left = node.left;//更新该后任节点的左指向
         return s;//返回该后任节点即可
+    }
+
+    /*
+     * ===================================================================================
+     * 方法作用：找到比指定key小的那些节点的值
+     * 参数：指定的一个键key
+     * return：返回储存符合条件的节点的集合
+     * 方法实现：使用中序遍历该二叉搜索树，并在处理值的时候，添加判断，如果符合条件，那么就将该节点存入集合当中
+     * ---当然，根据二叉搜索树的特性还有优化算法效率，当发现节点的key大于给定的key的时候终止遍历
+     * ---因为，那么说明后面的节点不可能比给定的key小了
+     * */
+    public List<TreeNode> less(int key) {
+        ArrayList<TreeNode> list = new ArrayList<>();//存储符合条件的节点的集合
+        LinkedList<TreeNode> stack = new LinkedList<>();//栈空间
+        TreeNode curr = root;//树的根节点
+        while (curr != null || !stack.isEmpty()) {
+            if (curr != null) {
+                stack.push(curr);
+                curr = curr.left;
+            } else {
+                TreeNode pop = stack.pop();//出栈
+                //处理值
+                if (pop.key < key) {
+                    list.add(curr);
+                } else {
+                    break;
+                }
+                curr = curr.right;
+            }
+        }
+        return list;
+    }
+
+    /*
+     * ===================================================================================
+     * 方法作用：找到比指定key大的那些节点的值
+     * 参数：指定的一个键key
+     * return：返回储存符合条件的节点的集合
+     * 方法实现：使用反中序遍历该二叉搜索树，并在处理值的时候，添加判断，如果符合条件，那么就将该节点存入集合当中
+     * ---当然，根据二叉搜索树的特性还有优化算法效率，当发现节点的key小于给定的key的时候终止遍历
+     * ---因为，那么说明后面的节点不可能比给定的key大了
+     * */
+    public List<TreeNode> prev(int key) {
+        ArrayList<TreeNode> list = new ArrayList<>();//存储符合条件的节点的集合
+        LinkedList<TreeNode> stack = new LinkedList<>();//栈空间
+        TreeNode curr = root;//树的根节点
+        while (curr != null || !stack.isEmpty()) {
+            if (curr != null) {
+                stack.push(curr);
+                curr = curr.right;
+            } else {
+                TreeNode pop = stack.pop();//出栈
+                //处理值
+                if (pop.key < key) {
+                    list.add(curr);
+                } else {
+                    break;
+                }
+                curr = curr.left;
+            }
+        }
+        return list;
+    }
+
+    /*
+     * ===================================================================================
+     * 方法作用：找到比指定key1小，key2大的那些节点的值
+     * 参数1：指定的一个键key1
+     * 参数2：指定的key2
+     * return：返回储存符合条件的节点的集合
+     * 方法实现：使用中序遍历该二叉搜索树，并在处理值的时候，添加判断，如果符合条件，那么就将该节点存入集合当中
+     * ---当然，根据二叉搜索树的特性还有优化算法效率，当发现节点的key大于给定的key的时候终止遍历
+     * ---因为，那么说明后面的节点不可能比给定的key小了
+     * */
+    public List<TreeNode> bettwon(int key1, int key2) {
+        ArrayList<TreeNode> list = new ArrayList<>();//存储符合条件的节点的集合
+        LinkedList<TreeNode> stack = new LinkedList<>();//栈空间
+        TreeNode curr = root;//树的根节点
+        while (curr != null || !stack.isEmpty()) {
+            if (curr != null) {
+                stack.push(curr);
+                curr = curr.left;
+            } else {
+                TreeNode pop = stack.pop();//出栈
+                //处理值
+                if (pop.key > key1 && pop.key < key2) {
+                    list.add(curr);
+                } else {
+                    break;
+                }
+                curr = curr.right;
+            }
+        }
+        return list;
     }
 }
