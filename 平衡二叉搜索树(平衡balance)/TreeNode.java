@@ -150,4 +150,40 @@ public class TreeNode {
         red.right = rightRotate(red.right);
         return leftRotate(red);
     }
+
+    /*
+     * ==============================================================================
+     * 方法作用：判断二叉搜索树是否平衡，并且将其进行平衡
+     * 参数：给定判断的二叉搜索树的根节点
+     * return：返回平衡后的二叉搜索树的根节点
+     * 方法实现：
+     * 1.首先，如果传入的根节点是null，说明此二叉搜索树不存在，那么直接返回null
+     * 2.其次，计算该二叉搜索树的平衡因子，并对平衡因子的四种情况做出处理：
+     * (1).左左：左左的情况就是根节点的左子树和右子树的高度差为>1，根节点左子节点的左子树和右子树的高度差为>=0
+     * (2).左右：左右的情况就是根节点的左子树和右子树的高度差>1，根节点左子结点的左子树和右子树的高度差为<0
+     * (3).右右：右右的情况就是根节点的左子树和右子树的高度差<-1，根节点右子节点的左子树和右子树的高度差<=0
+     * (4).右左：右左的情况就是根节点的左子树和右子树的高度差<-1，根节点右子节点的左子树和右子树的高度差>0
+     * 3.最后，返回树的根节点即可
+     * */
+    private TreeNode balace(TreeNode node) {
+        if (node == null) {
+            //首先，如果传入的根节点是null，说明此二叉搜索树不存在，那么直接返回null
+            return null;
+        }
+        int bf = bf(node);//计算平衡因子
+        if (bf > 1 && bf(node.left) >= 0) {
+            //左左
+            return leftRotate(node);
+        } else if (bf > 1 && bf(node.left) < 0) {
+            //左右
+            return leftRightRotate(node);
+        } else if (bf < -1 && bf(node.right) <= 0) {
+            //右右
+            return rightRotate(node);
+        } else if (bf < -1 && bf(node.right) > 0) {
+            //右左
+            return rightLeftRotate(node);
+        }
+        return node;
+    }
 }
