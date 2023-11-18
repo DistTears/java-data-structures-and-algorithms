@@ -165,7 +165,7 @@ public class TreeNode {
      * (4).右左：右左的情况就是根节点的左子树和右子树的高度差<-1，根节点右子节点的左子树和右子树的高度差>0
      * 3.最后，返回树的根节点即可
      * */
-    private TreeNode balace(TreeNode node) {
+    private TreeNode balance(TreeNode node) {
         if (node == null) {
             //首先，如果传入的根节点是null，说明此二叉搜索树不存在，那么直接返回null
             return null;
