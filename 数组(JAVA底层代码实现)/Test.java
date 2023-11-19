@@ -25,7 +25,7 @@ public class Test implements Iterable<Integer> {
      * 返回值:如果插入成功返回true,插入失败返回false
      */
     public boolean add(int index, int element) {
-        if (size == element) {
+        if (size == capacity) {
             checkAndGrow();
         }
         if (index >= 0 && index <= size) {
@@ -54,7 +54,7 @@ public class Test implements Iterable<Integer> {
      * 遍历的方法: - 使用函数式接口的方式遍历数组
      * 参数1:一个函数式接口Consumer
      * 方法说明:通过实例化函数式接口Consumer的对象,调用accept方法,并传入数组中的每一个元素
-     * ---然后在使用foreach的时候就可以通过匿名内部类,多数组中的每一个元素进行操作
+     * ---然后在使用foreach的时候就可以通过匿名内部类,对数组中的每一个元素进行操作
      * */
     public void foreach(Consumer<Integer> consumer) {
         for (int i = 0; i < size; i++) {

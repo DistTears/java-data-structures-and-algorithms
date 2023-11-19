@@ -51,6 +51,7 @@ public class Test {
     /*
      * 这个版本的二分查找能够在找不到元素的情况下,返回一个>=target最左边的元素
      * */
+    //{1, 2, 3, 5, 5, 5, 7}
     public static int binarySearch2(int[] a, int target) {
         //1.定义两个指针,一个指向头一个指向尾
         int left = 0;
