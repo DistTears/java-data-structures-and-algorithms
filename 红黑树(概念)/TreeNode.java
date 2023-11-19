@@ -201,4 +201,121 @@ class RedBalackTree {
             parent.left = yellow;
         }
     }
+
+    /*
+     * =====================================================================
+     * 方法作用：向红黑树中插入新的节点
+     * 参数1：要插入的新节点的key键
+     * 参数2：要插入的新节点的val值
+     * return：无
+     * 方法实现：
+     * 1.首先，从根节点开始，去循环找到应该插入节点的位置
+     * (1).如果，要插入的节点的key比当前节点小，那么就向左深入
+     * (2).如果要插入的节点的key比当前节点大，那么就向右深入
+     * (3).如果找到了，那么就创建该节点
+     * (4).并在循环的时候记录当前节点的父节点
+     * 2.将该新创建的节点，插入其应该插入的位置
+     * (1).如果，要插入节点的key比父节点小，那么就插入到父节点的左子节点
+     * (2).如果，要插入节点的key比父节点大，那么就插入到父节点的右子节点
+     * (3)。如果，要插入的位置的父节点为null，那么说明该红黑树为null，将新创建的节点赋值给根节点即可
+     3.插入完毕后，要更新节点的平衡，保持红黑树的规则
+     */
+    public void put(int key, int val) {
+        TreeNode curr = root;
+        TreeNode parent = null;
+        //从根节点开始，去循环找到应该插入节点的位置
+        while (curr != null) {
+            parent = curr;
+            if (key < curr.key) {
+                //如果，要插入的节点的key比当前节点小，那么就向左深入
+                curr = curr.left;
+            } else if (key > curr.key) {
+                //如果要插入的节点的key比当前节点大，那么就向右深入
+                curr = curr.right;
+            } else {
+                //找到了就更新该节点
+                curr.val = val;
+                return;
+            }
+        }
+        TreeNode inserted = new TreeNode(key, val);//创建要插入的节点
+        if (parent == null) {
+            //如果，要插入的位置的父节点为null，那么说明该红黑树为null，将新创建的节点赋值给根节点即可
+            root = inserted;
+        } else if (key < parent.left.key) {
+            //如果，要插入节点的key比父节点小，那么就插入到父节点的左子节点
+            parent.left = inserted;
+            inserted.parent = parent;
+        } else {
+            //如果，要插入节点的key比父节点大，那么就插入到父节点的右子节点
+            parent.right = inserted;
+            inserted.parent = parent;
+        }
+        finxRedBalack(curr);//修复红黑树平衡
+        return;
+    }
+
+    /*
+     * =======================================================================================
+     * 方法作用：修复插入或者删除节点后红黑树的平衡
+     * 参数：新插入的节点
+     * return：无
+     * 方法实现：因为插入节点的父亲是红色，触发红红相邻
+     * 1.插入节点是根节点，因为根节点必须是黑色的，所以变黑即可
+     * 2.插入节点父亲是黑色的，无需调整
+     * 3.当红红相邻，叔叔是红色的
+     * (1).父亲变为黑色，为了保证黑色平衡，连带的叔叔也变为黑色
+     * (2).祖父如果是黑色不变，会造成这颗子树黑色过多，因此祖先节点变成红色
+     * (3).祖先如果变成红色，可能接着触发红红相邻，因此将对祖先进行递归调整
+     * 4.当插入节点的父亲是红色，触发红红相邻，叔叔是黑色
+     * (1).父亲为左孩子，插入节点也是左孩子，此时即LL不平衡
+     * (2).父亲为左孩子，插入节点也是右孩子，此时即LR不平衡
+     * (3).父亲为右孩子，插入节点也是右孩子，此时即RR不平衡
+     * (4).父亲为右孩子，插入节点也是左孩子，此时即RL不平衡
+     * */
+    private void finxRedBalack(TreeNode inserted) {
+        //1.插入节点是根节点，变黑即可
+        if (inserted == root) {
+            inserted.color = Color.BALACK;
+            return;
+        }
+        //2.插入节点的父亲是黑色，无需调整
+        if (isBalack(inserted.parent)) {
+            return;
+        }
+        //3.当红红相邻，叔叔是红色的时候，需要父亲，叔叔变黑，祖先变红，然后对祖先进行递归处理
+        TreeNode parent = inserted.parent;
+        TreeNode uncle = inserted.uncle();
+        TreeNode grandparent = parent.parent;
+        if (isRed(uncle)) {
+            parent.color = Color.BALACK;
+            uncle.color = Color.BALACK;
+            grandparent.color = Color.RED;
+            finxRedBalack(grandparent);
+            return;
+        }
+        //4.当红红相邻叔叔为黑色的时候
+        if (parent.isLeftTreeNode() && inserted.isLeftTreeNode()) {
+            //LL
+            parent.color = Color.BALACK;
+            grandparent.color = Color.RED;
+            rightRotat(grandparent);
+        } else if (parent.isLeftTreeNode()) {
+            //LR
+            leftRotat(parent);
+            inserted.color = Color.BALACK;
+            grandparent.color = Color.RED;
+        } else if (!inserted.isLeftTreeNode()) {
+            //RR
+            parent.color = Color.BALACK;
+            grandparent.color = Color.RED;
+            leftRotat(grandparent);
+        } else {
+            //RL
+            rightRotat(parent);
+            inserted.color = Color.BALACK;
+            grandparent.color = Color.RED;
+            leftRotat(grandparent);
+        }
+    }
 }
