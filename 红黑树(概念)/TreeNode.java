@@ -318,4 +318,174 @@ class RedBalackTree {
             leftRotat(grandparent);
         }
     }
+
+    /*
+     * =========================================================================
+     * 方法作用：查找删除节点
+     * */
+    TreeNode find(int key) {
+        TreeNode p = root;
+        while (p != null) {
+            if (key < p.key) {
+                p = p.left;
+            } else if (p.key < key) {
+                p = p.right;
+            } else {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    /*
+     * ==========================================================================
+     * 方法作用：查找剩余节点
+     * */
+    TreeNode findReplaced(TreeNode deleted) {
+        if (deleted.left == null && deleted.right == null) {
+            return null;
+        }
+        if (deleted.left == null) {
+            return deleted.right;
+        }
+        if (deleted.right == null) {
+            return deleted.left;
+        }
+        TreeNode s = deleted.right;
+        while (s.left != null) {
+            s = s.left;
+        }
+        return s;
+    }
+
+    /*
+     * =========================================================================
+     * 方法作用：删除指定key键的节点
+     * 方法实现：会用到李代桃僵的技巧，遇到黑黑不平衡进行调整
+     * */
+    public void remove(int key) {
+        TreeNode deleted = find(key);
+        if (deleted == null) {
+            return;
+        }
+        doRemove(deleted);
+    }
+
+    /*
+     * ==================================================================================
+     * 方法作用：递归实现删除指定key键的节点
+     * */
+    private void doRemove(TreeNode deleted) {
+        TreeNode replace = findReplaced(deleted);
+        TreeNode parent = deleted.parent;
+        //没有孩子
+        if (replace == null) {
+            //case 1
+            if (deleted == root) {
+                root = null;
+            } else {
+                if (isBalack(deleted)) {
+                    //复杂处理
+                    finxRedBalack(replace);
+                } else {
+                    //红色叶子，无需任何处理
+                }
+                if (deleted.isLeftTreeNode()) {
+                    parent.left = null;
+                } else {
+                    parent.right = null;
+                }
+                deleted.right = null;
+            }
+            return;
+        }
+        //只有一个孩子
+        if (deleted.left == null || deleted.right == null) {
+            //case 1 删除的是根节点
+            if (deleted == root) {
+                root.key = replace.key;
+                root.val = replace.val;
+                root.left = root.right = null;
+            } else {
+                if (deleted.isLeftTreeNode()) {
+                    parent.left = replace;
+                } else {
+                    parent.right = replace;
+                }
+                replace.parent = parent;
+                deleted.left = deleted.right = deleted.parent = null;
+                if (isBalack(deleted) && isBalack(replace)) {
+                    //复杂处理
+                    finxRedBalack(replace);
+                } else {
+                    //case 2
+                    replace.color = Color.BALACK;
+                }
+            }
+            return;
+        }
+        //case 0 有两个孩子=>有一个孩子或者没有孩子
+        int t = deleted.key;
+        deleted.key = replace.key;
+        replace.key = t;
+        Object v = deleted.val;
+        deleted.val = replace.val;
+        replace.val = (int) v;
+        doRemove(replace);
+    }
+
+    /*
+     * =================================================================================
+     * 方法作用：处理双黑
+     * */
+    private void fixDoubleBlack(TreeNode x) {
+        if (x == root) {
+            return;
+        }
+        TreeNode parent = x.parent;
+        TreeNode sibling = x.sibling();
+        //case 3
+        if (isRed(sibling)) {
+            if (x.isLeftTreeNode()) {
+                leftRotat(parent);
+            } else {
+                rightRotat(parent);
+            }
+
+            parent.color = Color.RED;
+            sibling.color = Color.BALACK;
+            finxRedBalack(x);
+            return;
+        }
+        if (sibling != null) {
+            //case 4
+            if (isBalack(sibling.left) && isBalack(sibling.right)) {
+                sibling.color = Color.RED;
+
+                if (isRed(parent)) {
+                    parent.color = Color.BALACK;
+                } else {
+                    finxRedBalack(parent);
+                }
+            } else {
+                //case 5
+                //LL
+                if (sibling.isLeftTreeNode() && isRed(sibling.left)) {
+                    rightRotat(parent);
+                    sibling.left.color = Color.BALACK;
+                    sibling.color = parent.color;
+                }
+                //LR
+                else if (sibling.isLeftTreeNode() && isRed(sibling.right)) {
+                    sibling.right.color = parent.color;
+                    leftRotat(sibling);
+                    rightRotat(parent);
+
+                }
+                parent.color = Color.BALACK;
+            }
+        } else {
+            finxRedBalack(parent);
+        }
+    }
 }
