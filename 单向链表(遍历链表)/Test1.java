@@ -13,9 +13,6 @@ public class Test1 {
         test.addFist(3);
         test.addFist(4);
         test.addFist(5);
-        test.loop1(integer -> {
-            System.out.print(integer);
-        });
         System.out.println();
         for (Integer integer : test) {
             System.out.print(integer);
