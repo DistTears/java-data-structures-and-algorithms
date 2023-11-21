@@ -69,7 +69,7 @@ public class Test {
         //如果链表不为空,则遍历链表,去找最后一个节点的指针
         Node p = head;
         //遍历链表直到最后一个节点
-        while (p != null) {
+        while (p.next != null) {
             p = p.next;
         }
         return p;
