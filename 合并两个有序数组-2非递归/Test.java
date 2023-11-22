@@ -17,7 +17,7 @@ public class Test {
      * 参数3：二号数组
      * 参数4：二号数有效元素的长度
      * return:无
-     * 方法实现：创建一个新的数组，并使用递归函数将两个数组合并到新的数组中
+     * 方法实现：创建一个新的数组，并将两个数组合并到新的数组中
      * */
     public void merge(int[] nums1, int m, int[] nums2, int n) {
         int[] nums3 = new int[nums1.length];//合并nums1和nums2两个数组的新数组
