@@ -51,7 +51,7 @@ public class Test {
             //---i和k
             nums3[k] = nums1[i];
             mergeNew(nums1, i + 1, j, nums2, n, m, nums3, k + 1);
-        } else {//如果nums1[i]的元素比nums2[n]的元素小，那么就把nums1[1]元素放入nums3，同时更新n和k
+        } else {//如果nums1[i]的元素比nums2[n]的元素大，那么就把nums2[n]元素放入nums3，同时更新n和k
             nums3[k] = nums2[n];
             mergeNew(nums1, i, j, nums2, n + 1, m, nums3, k + 1);
         }
