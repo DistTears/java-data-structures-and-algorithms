@@ -125,6 +125,17 @@ public class BTree {
      *  * B-树中的一些基本方法：
      * 1.contains(int key) - 判断key是否存在
      * 2.put(int key) - 新增
+     * 3.doPut() - 新增的递归方法
+     * 4.split() - 处理当新增key后key为满后，将节点进行分裂的方法
+     * 5.removeKey() - 删除指定index索引的key
+     * 6.removeLeftmostKey() - 删除最左边的key
+     * 7.removeRightmostKey() - 删除最右边的key
+     * 8.removeChild() - 删除指定index索引的children
+     * 9.removeLeftmostChild() - 删除最左边的children
+     *  10.removeRightmostChild() - 删除最右边的children
+     * 11.childLeftSibling() - 查找并返回孩子节点左边的兄弟节点
+     * 12.childRightSibling() - 查找并返回孩子节点右边的兄弟节点
+     * 13.moveToTarget(Node target) - 复制当前节点的key和child到target节点
      * 3.remove() - 删除
      * ================================================================================================
      * */
@@ -168,6 +179,7 @@ public class BTree {
      * ==============================================================================================
      * */
     void put(int key) {
+        doPut(root, key, null, 0);
     }
 
     /*
@@ -178,7 +190,7 @@ public class BTree {
      * 方法实现：同上
      * ===============================================================================================
      * */
-    void doPut(Node root, int key) {
+    void doPut(Node root, int key, Node parent, int index) {
         int i = 0;//索引
         while (i < root.keyNumber) {
             if (root.keys[i] == key) {//如果发现此节点，含有相同的key值，那么做更新逻辑
@@ -192,7 +204,11 @@ public class BTree {
         if (root.leaf) {//如果此节点是叶子节点，那么直接插入
             root.insertKey(key, i);
         } else {//否则走递归，向该节点索引为i的孩子节点继续判断
-            doPut(root.children[i], key);
+            doPut(root.children[i], key, root, i);
+        }
+        if (root.keyNumber == MAX_KEY_NUMBER) {
+            //如果此时被插入节点的key已经满了，那么应该进行分裂节点处理
+            split(root, parent, index);
         }
     }
 
@@ -209,9 +225,28 @@ public class BTree {
      * =====================================================================================
      * */
     private void split(Node left, Node parent, int index) {
+        /*
+         * 如果分裂的是根节点，那么需要做出特别处理：
+         * 1.创建一个新的根节点
+         * 2.将此节点，作为创建新的根节点的索引为0的孩子节点
+         * 3.将此B-树的根节点更新为该节点
+         * 4.将parent节点更新为该节点
+         * 5.将创建的根节点设置为非叶子节点
+         * ==================================================================================
+         * */
+        if (parent == null) {
+            Node newRoot = new Node(t);//创建新的根节点
+            newRoot.insertChild(left, 0);//将此节点，作为创建新的根节点的索引为0的孩子节点
+            this.root = newRoot;//将B-树的根节点更新为该节点
+            parent = root;//更新parent节点
+            newRoot.leaf = false;//设置为非叶子节点
+        }
         Node right = new Node(t);//首先创建right节点
         right.leaf = left.leaf;//被分裂的节点是叶子节点还是非叶子节点，right节点和left节点保持一致
         System.arraycopy(left.keys, t, right.keys, 0, t - 1);//将left key中t索引后面的key拷贝进right
+        if (!left.leaf) {//如果·被分裂的节点存在孩子节点，那么将被分裂节点个别孩子节点放入right节点的孩子节点
+            System.arraycopy(left.children, t, right.children, 0, t);
+        }
         parent.insertKey(left.keys[t - 1], index);//将t-1索引的key插入进parent节点的key中
         right.keyNumber = t - 1;//更新right节点的key数量
         left.keyNumber = t - 1;//更新left节点的key数量
