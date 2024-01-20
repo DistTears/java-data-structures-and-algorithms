@@ -381,7 +381,7 @@ public class BTree {
      *  ==================================================================================
      * */
     public void remove(int key) {
-        doRemove(root, key);
+        doRemove(null, root, 0, key);
     }
 
     /*
@@ -400,7 +400,7 @@ public class BTree {
      * ---6.对根节点做特殊处理
      *
      * */
-    private void doRemove(Node node, int key) {
+    private void doRemove(Node parent, Node node, int index, int key) {
         int i = 0;//索引
         while (i < node.keyNumber) {
             if (node.keys[i] >= key) {//如果大于或者等于指定的key，那么就退出循环，保留此时的i
@@ -419,7 +419,7 @@ public class BTree {
         } else {//当前节点是非叶子节点
             if (!found(node, key, i)) {
                 //case3：没找到 - 递归进入其孩子节点继续寻找
-                doRemove(node.children[i], key);
+                doRemove(node, node.children[i], i, key);
             } else {
                 //case4：找到了指定的key
                 //1.首先找到其后继孩子节点
@@ -433,12 +433,13 @@ public class BTree {
                 //4.将最左边的key值替换要被删除的key
                 node.keys[i] = skey;
                 //5.递归将此sky值进行删除
-                doRemove(node.children[i + 1], skey);
+                doRemove(node, node.children[i + 1], i + 1, skey);
             }
         }
         //最后对删除key后<下限的节点进行平衡处理
         if (node.keyNumber < MIN_KEY_NUMBER) {
             //平衡处理
+            balance(parent, node, i);
         }
     }
 
@@ -457,6 +458,11 @@ public class BTree {
     private void balance(Node parent, Node node, int i) {
         if (node == root) {
             //case6：如果当前节点是根节点，那么目前不做处理
+            //处理：1.如果根节点的key不存在，而且只有一个孩子节点，那么就将此孩子节点作为根节点
+            //---2.如果根节点不存在孩子节点，那么上述要求就无法实现
+            if (node.keyNumber == 0 && node.children[0] != null) {
+                root = node.children[0];
+            }
             return;
         }
         Node left = node.childLeftSibling(i);//当前节点的左兄弟节点
@@ -484,6 +490,25 @@ public class BTree {
             //3.右子节点的最左边的key值覆盖parent节点中索引为i位置的key
             parent.keys[i] = right.removeLeftmostKey();
             return;
+        }
+        //case5-3：如果左右兄弟节点都不存在或者都不富裕，那么进行合并
+        if (left != null) {
+            //如果左兄弟存在，那么将自己向左兄弟合并
+            //1.将当前要平衡的节点从父节点中删除
+            parent.removeChild(i);
+            //2.将父节点中的位于i-1位置的key插入到左兄弟节点的最右边
+            left.insertKey(parent.removeKey(i - 1), left.keyNumber);
+            //3.将要平衡的节点的key以及孩子都插入到左兄弟节点的尾部
+            node.moveToTarget(left);
+        } else {
+            //如果左兄弟不存在，那么将右兄弟节点向自己合并
+            //1.将右兄弟节点从父节点中删除
+            parent.removeChild(i + 1);
+            //2.将父节点中位于i位置的key插入到自己节点的最右边
+            node.insertKey(parent.removeKey(i), node.keyNumber);
+            //3.将右兄弟的节点的key以及孩子都插入到自己节点的尾部
+            assert right != null;
+            right.moveToTarget(node);
         }
     }
 
