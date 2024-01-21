@@ -1,3 +1,5 @@
+import java.nio.file.Files;
+
 /**
  * Created with IntelliJ IDEA.
  * Description:
@@ -17,6 +19,54 @@
  * ---1.不同对象生成的哈希码不同
  * ---2.相同对象生成的哈希码相同
  * =========================================================================================
+ * 哈希算法String生成哈希码的过程：
+ * ---1.在String内部，hashCode()方法会遍历整个字符串中的每个字符，按照位数，让其字符对应的Ascll值*31的倍数并相加
+ * ---例如，abc，a(97)*31*31 + b(98)*31 + c(99)
+ * ---2.并将最后的结果进行返回，这就是String内部实现hashCode()方法的过程
+ * ---3.特点是：相同的字符串，即时对象不同其hashCode()返回的哈希码也是相同的
+ * ---4.优化：由于移位运算的效率要远高于乘法运算，所以，这里的*31可以替换为*32-hash,*32就可以
+ * ---替换为移位运算，<<5(因为32是2的五次方)(乘法运算转移位运算的前提就是毕竟是2的2次方)
+ * ===============================================================================================
  * */
 public class HashCode {
+    public static void main(String[] args) {
+        /*
+         * Test：测试String内部的hashCode()方法的实现过程
+         * ===================================================================================
+         * */
+        String s1 = "abc";
+        String s2 = new String("abc");
+        String s3 = "bac";
+        System.out.println("s1的哈希码:" + s1.hashCode());
+        System.out.println("s2的哈希码:" + s2.hashCode());
+        System.out.println("s3的哈希码:" + s3.hashCode());
+        System.out.println("==============================================");
+        System.out.println("s1的哈希码:" + my_hashCode(s1));
+        System.out.println("s2的哈希码:" + my_hashCode(s2));
+        System.out.println("s3的哈希码:" + my_hashCode(s3));
+        /*
+         * 哈希冲突测试
+         * ======================================================================================
+         * */
+        HashTable table = new HashTable();
+        for (int i = 1; i <= 20; i++) {
+            table.put(i, 1);
+        }
+        table.print();
+    }
+
+    /*
+     * 方法作用：重新实现String类内部实现的hashCode()方法
+     * 参数：给定的字符串
+     * return：给定字符串的hash码
+     * 方法实现：遍历整个字符串，按照位数，让其字符对应的Ascll值*31的倍数并相加，最后返回结果
+     * ===========================================================================================
+     * */
+    public static int my_hashCode(String str) {
+        int hash = 0;
+        for (int i = 0; i < str.length(); i++) {
+            hash = hash * 31 + str.charAt(i);
+        }
+        return hash;
+    }
 }
