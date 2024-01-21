@@ -170,8 +170,10 @@ public class HashTable {
         }
         //更新元素个数
         size++;
-        //如果更新后的元素个数，满足负载因子，那么执行扩容
-        resize();
+        if (size > threshold) {
+            //如果更新后的元素个数，满足负载因子，那么执行扩容
+            resize();
+        }
     }
 
     /*
