@@ -78,4 +78,24 @@ public class MergeSort {
         //最后，将排序后新数组中的数组，拷贝进原数组中即可
         System.arraycopy(temp, left, nums, left, right - left + 1);
     }
+
+    /*
+     * 方法作用：非递归(自低向上)的实现归并排序
+     * =============================================================================================
+     * */
+    public static void mergeSort2(int[] nums) {
+        int n = nums.length;
+        int[] a2 = new int[n];
+        //width代表有序区间的宽度，取值一次为1，2，4
+        for (int width = 1; width < n; width = width << 1) {
+            //[left,right] 分别代表合并区间的左右边界
+            for (int left = 0; left < n; left += 2 * width) {
+                int right = Math.min(left + 2 * width - 1, n - 1);
+                int m = Math.min(left + width - 1, n - 1);
+                mergeNew(nums, left, m, nums, m + 1, right, a2, left);
+
+            }
+            System.arraycopy(a2, 0, nums, 0, n);
+        }
+    }
 }
