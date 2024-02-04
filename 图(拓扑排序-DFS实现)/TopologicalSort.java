@@ -51,18 +51,38 @@ public class TopologicalSort {
         v7.edges = List.of();
         //===================================================================================
         List<Vertex> vertexList = List.of(v1, v2, v3, v4, v5, v6, v7);
+        LinkedList<String> stack = new LinkedList<>();//栈空间
+        for (Vertex vertex : vertexList) {
+            dfs(vertex, stack);
+        }
+        System.out.println(stack);
     }
 
-    public static void dfs(Vertex v) {
-        v.visited = true;//首先将该顶点视为访问过
-        System.out.print(v.name + " ");//然后打印出该顶点
-        for (Edge edge : v.edges) {
-            //开始遍历该节点所连接的其他节点
-            if (!edge.linked.visited) {
-                //如果没有被访问过，那么就递归进行处理
-                dfs(edge.linked);
-
-            }
+    /*
+     * 方法作用：dfs实现拓扑排序的更新dfs
+     * 参数：任意未被访问过的顶点
+     * return：无
+     * 方法实现:
+     * ---首先，递归终止的条件有两种(1.如果当前顶点的status属性为2那么说明访问过了，开始回退 2.如果当前节点的status属性为1
+     * ---那么说明出现了环路，爆出错误)
+     * ---其次如果当前节点未被访问过，那么开始
+     * */
+    public static void dfs(Vertex v, LinkedList<String> stack) {
+        if (v.status == 2) {
+            return;
         }
+        if (v.status == 1) {
+            throw new RuntimeException("出现了环路");
+        }
+        //在处理之前，给当前节点的status属性赋予1值，用于判断环路的出现
+        v.status = 1;
+        //然后继续向下深度优先搜索
+        for (Edge edge : v.edges) {
+            dfs(edge.linked, stack);
+        }
+        //处理结束后，将当前节点的status属性改为2，用于判断是否访问过
+        v.status = 2;
+        //最后将当前元素压入栈
+        stack.push(v.name);
     }
 }
