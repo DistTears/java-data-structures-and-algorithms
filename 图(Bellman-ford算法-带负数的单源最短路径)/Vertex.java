@@ -25,7 +25,7 @@ public class Vertex {
     int inDegree;//顶点入度的个数
     final int INF = Integer.MAX_VALUE;
     int dist = INF;//每个顶点的距离，默认是无限大的值
-    Vertex prev;//前驱顶点
+    Vertex prev = null;//前驱顶点
 
     public Vertex(String name) {
         this.name = name;
