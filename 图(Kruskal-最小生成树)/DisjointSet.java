@@ -16,12 +16,16 @@ public class DisjointSet {
      * 并查集的底层：是一个受保护的数组，该数组给每个顶点编号，便于后序的连通作用
      * */
     int[] array;
+    int[] sizes;//每个顶点所收容小弟的个数(自己也算)
 
     public DisjointSet(int size) {
         array = new int[size];
+        sizes = new int[size];
         for (int i = 0; i < size; i++) {
             array[i] = i;
+            sizes[i] = 1;//初始都为1//优化2
         }
+
     }
 
     /*
@@ -34,11 +38,11 @@ public class DisjointSet {
      * ---3.找到了头顶点的头编号，返回该编号
      * =================================================================
      * */
-    public int find(int index) {
-        if (index == array[index]) {
-            return array[index];
+    public int find(int x) {
+        if (x == array[x]) {
+            return array[x];
         }
-        return find(array[index]);
+        return array[x] = find(array[x]);//并查集的优化1
     }
 
     /*
@@ -50,6 +54,23 @@ public class DisjointSet {
      * ====================================================================
      * */
     public void union(int v1, int v2) {
-        array[v2] = array[v1];
+        if (sizes[v1] < sizes[v2]) {
+            //如果v1收容比v2小，那么v2为老大，v2收容v1
+            array[v1] = v2;
+            sizes[v2] = sizes[v2] + sizes[v1];
+        } else {
+            //否则，v1为老大，v1收容v2
+            array[v2] = v1;
+            sizes[v1] = sizes[v2] + sizes[v1];
+        }
+        //上述代码同下述一样========================
+        /*if (sizes[v1] < sizes[v2]) {
+            int temp = v1;
+            v1 = v2;
+            v2 = temp;
+        }
+        array[v2] = v1;
+        sizes[v1] = sizes[v2] + sizes[v1];*/
+
     }
 }
