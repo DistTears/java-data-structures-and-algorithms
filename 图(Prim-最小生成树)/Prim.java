@@ -28,27 +28,46 @@ public class Prim {
         Vertex v4 = new Vertex("v4");
         Vertex v5 = new Vertex("v5");
         Vertex v6 = new Vertex("v6");
-        //连接各个顶点
+        Vertex v7 = new Vertex("v7");
         v1.edges = List.of(
-                new Edge(v3, 9),
-                new Edge(v2, 7),
-                new Edge(v6, 14)
+                new Edge(v2, 2),
+                new Edge(v4, 1),
+                new Edge(v3, 4)
         );
         v2.edges = List.of(
-                new Edge(v4, 15)
+                new Edge(v1, 2),
+                new Edge(v4, 3),
+                new Edge(v5, 10)
         );
         v3.edges = List.of(
-                new Edge(v4, 11),
-                new Edge(v6, 2)
+                new Edge(v1, 4),
+                new Edge(v6, 5),
+                new Edge(v4, 2)
         );
         v4.edges = List.of(
-                new Edge(v5, 6)
+                new Edge(v1, 1),
+                new Edge(v2, 3),
+                new Edge(v3, 2),
+                new Edge(v5, 7),
+                new Edge(v7, 4),
+                new Edge(v6, 8)
         );
-        v5.edges = List.of();
+        v5.edges = List.of(
+                new Edge(v2, 10),
+                new Edge(v4, 7),
+                new Edge(v7, 6)
+        );
         v6.edges = List.of(
-                new Edge(v5, 9)
+                new Edge(v3, 5),
+                new Edge(v4, 8),
+                new Edge(v7, 1)
         );
-        List<Vertex> graph = List.of(v1, v2, v3, v4, v5, v6);//表示整个图的顶点集合
+        v7.edges = List.of(
+                new Edge(v4, 4),
+                new Edge(v5, 6),
+                new Edge(v6, 1)
+        );
+        List<Vertex> graph = List.of(v1, v2, v3, v4, v5, v6, v7);//表示整个图的顶点集合
         prim(graph, v1);
     }
 
