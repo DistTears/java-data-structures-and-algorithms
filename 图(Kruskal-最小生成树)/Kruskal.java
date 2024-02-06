@@ -27,15 +27,15 @@ public class Kruskal {
                 new Edge(vertices, 0, 1, 2),
                 new Edge(vertices, 0, 2, 4),
                 new Edge(vertices, 0, 3, 1),
-                new Edge(vertices, 0, 3, 3),
-                new Edge(vertices, 0, 4, 10),
-                new Edge(vertices, 0, 3, 2),
-                new Edge(vertices, 0, 5, 5),
-                new Edge(vertices, 0, 4, 7),
-                new Edge(vertices, 0, 5, 8),
-                new Edge(vertices, 0, 6, 4),
-                new Edge(vertices, 0, 6, 6),
-                new Edge(vertices, 0, 6, 1)
+                new Edge(vertices, 1, 3, 3),
+                new Edge(vertices, 1, 4, 10),
+                new Edge(vertices, 2, 3, 2),
+                new Edge(vertices, 2, 5, 5),
+                new Edge(vertices, 3, 4, 7),
+                new Edge(vertices, 3, 5, 8),
+                new Edge(vertices, 3, 6, 4),
+                new Edge(vertices, 4, 6, 6),
+                new Edge(vertices, 5, 6, 1)
         ));
         List<Edge> list = kruskal(vertices.size(), queue);
         for (Edge edge : list) {

@@ -48,6 +48,6 @@ public class Edge implements Comparable<Edge> {
 
     @Override
     public String toString() {
-        return list.get(start) + " <-> " + list.get(end) + " " + weight;
+        return list.get(start).name + " <-> " + list.get(end).name + " " + weight;
     }
 }

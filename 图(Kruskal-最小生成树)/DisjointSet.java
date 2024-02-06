@@ -19,6 +19,9 @@ public class DisjointSet {
 
     public DisjointSet(int size) {
         array = new int[size];
+        for (int i = 0; i < size; i++) {
+            array[i] = i;
+        }
     }
 
     /*
