@@ -8,6 +8,16 @@ import java.util.List;
  * Date: 2024-02-04
  * Time: 14:27
  */
+/*
+ * 普雷姆算法 - Prim最小生成树的规则和迪克斯特拉算法类似，
+ * ---算法思想都是：
+ * ---1.将初始顶点的距离赋予0，其他顶点的距离赋予无穷
+ * ---2.然后找到距离最小的那个顶点，更新其连接的其他顶点的距离(这里发生改动，迪克斯特拉算法更新的距离是起始顶点+边的权重)
+ * ---而在prim算法中，其余顶点的距离只需要更新为边的权重即可
+ * ---3.接着，将该顶点赋予已被访问，下次在找距离最小的顶点时，就不会再考虑该顶点
+ * ---然后，重复操作2，3知道所有的顶点都被访问过即可
+ * ==============================================================================================
+ * */
 public class Prim {
     public static void main(String[] args) {
         //初始化一个有向图
@@ -38,7 +48,7 @@ public class Prim {
                 new Edge(v5, 9)
         );
         List<Vertex> graph = List.of(v1, v2, v3, v4, v5, v6);//表示整个图的顶点集合
-        dijkstra(graph, v1);
+        prim(graph, v1);
     }
 
     /*
@@ -59,7 +69,7 @@ public class Prim {
       5.当前顶点的邻居处理完成后，把它从未访问集合中删除
       * ==============================================================================
     * */
-    public static void dijkstra(List<Vertex> graph, Vertex v1) {
+    public static void prim(List<Vertex> graph, Vertex v1) {
         ArrayList<Vertex> list = new ArrayList<>(graph);//将所有的顶点放入一个集合
         //  PriorityQueue<Vertex> queue = new PriorityQueue<>(Comparator.comparingInt(v -> v.dist)); - 优先队列优化
        /* for (Vertex v : graph) {
@@ -109,7 +119,7 @@ public class Prim {
         for (Edge edge : curr.edges) {
             Vertex n = edge.linked;
             if (list.contains(n)) {
-                int dist = curr.dist + edge.weight;
+                int dist = edge.weight;
                 if (dist < n.dist) {
                     n.dist = dist;
                     n.prev = curr;//保留其前驱节点，以便观察最短路径的详细情况
