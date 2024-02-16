@@ -1,3 +1,6 @@
+import java.util.Arrays;
+import java.util.LinkedList;
+
 /**
  * Created with IntelliJ IDEA.
  * Description:
@@ -48,7 +51,11 @@ public class Leetcode518 {
      * ============================================================================
      * */
     public int change(int amount, int[] coins) {
-        return rec(0, coins, amount);
+        LinkedList<Integer> stack = new LinkedList<>();//栈空间
+        //将面值数组从大到小排列，叫做顺序的优化
+        //使用流将coins数组，从小到大排列并收集重新赋值给coins数组
+        coins = Arrays.stream(coins).boxed().sorted((o1, o2) -> o2 - o1).mapToInt(Integer::intValue).toArray();
+        return rec(0, coins, amount, stack, true);
     }
 
     /*
@@ -56,6 +63,8 @@ public class Leetcode518 {
      * 参数1：表示金额面值的索引
      * 参数2：表示金额面值的数组
      * 参数3：表示当前剩余金钱的金额
+     * 参数4：满足条件的面值组合的栈空间
+     * 参数5：判断此时处理的是否是第一组数据
      * return：返回次数
      * 方法实现：
      * ---1.当剩余的金额为0的时候，return 1
@@ -64,18 +73,39 @@ public class Leetcode518 {
      * ---递归再次调用该方法，改变剩余金额参数，让其减去当前面值
      * ===================================================================================
      * */
-    private int rec(int index, int[] coins, int amount) {
+    private int rec(int index, int[] coins, int amount, LinkedList<Integer> stack, boolean first) {
+        int count = 0;//默认满足要求面值组合的个数为0
+        if (!first) {
+            //如果此时的数据非第一组数据rec(1，5),那么就将此时的面值放入栈空间中
+            stack.push(coins[index]);
+        }
         if (amount == 0) {
-            return 1;//有解的情况
+            //那么打印出满足要求的面值组合
+            System.out.println("有解" + ":" + stack);
+            count = 1;//有解的情况
         } else if (amount < 0) {
-            return 0;//无解的情况
+            //如果此时的栈空间不为空，那么打印出满足要求的面值组合
+            System.out.println("无解" + ":" + stack);
+            count = 0;//无解的情况
         } else {
-            int count = 0;
             for (int i = index; i < coins.length; i++) {
                 //以此时所处面值的索引开始，继续递归
-                count += rec(i, coins, amount - coins[i]);
+                count += rec(i, coins, amount - coins[i], stack, false);
             }
-            return count;
         }
+        if (!stack.isEmpty()) {
+            //并删去栈顶元素，最后一个加入的元素
+            stack.pop();
+        }
+        return count;
+    }
+
+    public static void main(String[] args) {
+        Leetcode518 leetcode518 = new Leetcode518();
+        leetcode518.change(5, new int[]{1, 2, 5});
+        System.out.println("===========================================================");
+        leetcode518.change(3, new int[]{2});
+        System.out.println("===========================================================");
+        leetcode518.change(10, new int[]{10});
     }
 }
