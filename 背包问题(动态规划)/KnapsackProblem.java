@@ -111,7 +111,7 @@ public class KnapsackProblem {
         System.out.println("===============================================================");
         for (int[] ints : dp) {
             for (int anInt : ints) {
-                System.out.print(anInt + "\t");
+                System.out.print(anInt + "\t\t\t\t\t\t");
             }
             System.out.println();
         }
