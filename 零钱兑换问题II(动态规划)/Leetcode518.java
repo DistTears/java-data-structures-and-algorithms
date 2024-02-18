@@ -41,6 +41,9 @@ leetcode518
 public class Leetcode518 {
     /*
      * 核心思想：动态规划
+     * 1.dp[i][j]表示用前i种硬币凑成总金额j的组合数
+     *  2.dp[i][j] = dp[i-1][j] + dp[i][j-coins[i-1]]
+     *
      * */
     public int change(int amount, int[] coins) {
         int[][] dp = new int[coins.length][amount + 1];
