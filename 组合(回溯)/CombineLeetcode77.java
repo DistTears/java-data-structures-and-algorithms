@@ -75,6 +75,12 @@ public class CombineLeetcode77 {
         }
         //以start变量作为循环的条件
         for (int i = start; i <= n; i++) {
+            //k-stack.size() - 还剩下就几个元素才能组合到k位
+            ///n - i - 1 -在给定的数字中还剩下几位
+            //如果剩的数字的个数小于要组成的元素的个数，那么说明此情况已经不可能组成满足的条件了，就直接进行下一次循环
+            if (k - stack.size() > n - i + 1) {
+                continue;//剪枝操作，
+            }
             stack.add(i);//将当前的数字添加到集合栈中
             dfs(i + 1, n, k, stack, res);//以start+1作为新递归参数
             stack.removeLast();//回溯，将stack栈顶的元素弹出
