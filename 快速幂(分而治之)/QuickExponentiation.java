@@ -42,12 +42,16 @@ public class QuickExponentiation {
         }
     }
 
-    public static void main(String[] args) {
+   /* public static void main(String[] args) {
         System.out.println(new QuickExponentiation().myPow(2, 16));
         System.out.println(new QuickExponentiation().myPow(2, 10));
         System.out.println(new QuickExponentiation().myPow(2, 0));
         System.out.println(new QuickExponentiation().myPow(2, -2));
         System.out.println(new QuickExponentiation().myPow(2, -2147483648));
         System.out.println(new QuickExponentiation().myPow(2.1, 3));
-    }
+    }*/
+   public static void main(String[] args) {
+       System.out.println(new QuickExponentiation().myPow(2, 8));
+       System.out.println(new QuickExponentiation().myPow(3, 9));
+   }
 }
