@@ -4,16 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a924c2cc-506d-4cdf-9076-a269609ca84f" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/算法作业4.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Test.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../算法作业3/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../算法作业3/.idea/misc.xml" afterDir="false" />
-    </list>
+    <list default="true" id="a924c2cc-506d-4cdf-9076-a269609ca84f" name="Changes" comment="算法作业4" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -74,11 +65,24 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1716131777637</updated>
-      <workItem from="1716131778672" duration="69000" />
+      <workItem from="1716131778672" duration="162000" />
     </task>
+    <task id="LOCAL-00001" summary="算法作业4">
+      <option name="closed" value="true" />
+      <created>1716131927773</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1716131927773</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="算法作业4" />
+    <option name="LAST_COMMIT_MESSAGE" value="算法作业4" />
   </component>
 </project>
